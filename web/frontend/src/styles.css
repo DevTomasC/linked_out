@@ -1,0 +1,15 @@
+body { font-family: sans-serif; background: #f3f2ef; margin: 0; }
+main { max-width: 1000px; margin: 0 auto; padding: 20px; }
+h1 { color: #0a66c2; }
+.card { background: white; padding: 16px; margin-bottom: 16px; border-radius: 8px; display: grid; gap: 10px; }
+input, select { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+button { background: #0a66c2; color: white; border: 0; padding: 10px; border-radius: 6px; cursor: pointer; }
+button:disabled { background: #9bb8d3; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: #e8f3ff; color: #0a66c2; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+.erro { color: red; }
+.spinner { width: 20px; height: 20px; border: 3px solid #ddd; border-top-color: #0a66c2; border-radius: 50%; animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px; border-bottom: 1px solid #eee; }
+label { margin-right: 16px; }

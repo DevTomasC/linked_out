@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "LinkedOut",
+    "slug": "linkedout",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.linkedout.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0a66c2",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.linkedout.app",
+      "permissions": [
+        "android.permission.READ_CONTACTS",
+        "android.permission.WRITE_CONTACTS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-sharing",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "O LinkedOut salva as empresas escolhidas na sua agenda de contatos."
+        }
+      ],
+      "expo-font"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "1d3972d8-e57e-41a7-91ba-1d8ffdf7cdbc"
+      }
+    }
+  }
+}
