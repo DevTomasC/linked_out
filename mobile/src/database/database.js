@@ -1,4 +1,4 @@
-// Banco SQLite local do aparelho (equivalente ao database.py do backend).
+// Banco SQLite local do aparelho (expo-sqlite). Cria as tabelas e migra bancos antigos.
 import * as SQLite from "expo-sqlite";
 
 let promessa = null;

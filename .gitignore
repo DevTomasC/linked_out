@@ -1,9 +1,3 @@
-# Python
-__pycache__/
-*.pyc
-.venv/
-*.db
-
 # Node / Expo
 node_modules/
 dist/

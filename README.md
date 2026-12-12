@@ -2,14 +2,13 @@
 
 <img src="docs/screenshots/00-icone.png" alt="Ícone do LinkedOut" width="96" align="right">
 
-Encontra empresas de uma cidade (ou de um bairro/setor) pelo Google Maps, lê o site de cada uma
-para achar **telefone, WhatsApp, e-mail e página de vagas**, e permite gerar um **relatório em PDF**
-ou salvar as empresas na **agenda do celular**.
+App mobile (React Native / Expo) que encontra empresas de uma cidade, ou de um bairro/setor, pelo
+Google Maps. Ele lê o site de cada empresa para achar **telefone, WhatsApp, e-mail e página de vagas**,
+gera um **relatório em PDF** e salva as empresas na **agenda do celular**.
 
-Tem duas versões: um app **web** (React + API FastAPI) e um app **mobile** (React Native / Expo)
-que funciona sozinho, sem servidor.
+O app é independente: o banco de dados, a coleta e o PDF rodam no próprio celular, sem servidor.
 
-## Telas do app mobile
+## Telas
 
 <table>
   <tr>
@@ -24,72 +23,45 @@ que funciona sozinho, sem servidor.
   </tr>
 </table>
 
-## Estrutura
-```
-web/backend    API FastAPI + coleta (Playwright)
-web/frontend   app web (React + Vite)
-mobile/        app React Native (Expo)
-```
-
-## Rodar com Docker
-```
-cd web
-docker compose up --build
-```
-- Tela: http://localhost:5173
-- API (docs): http://localhost:8000/docs
-
-Apagar tambem o banco: `docker compose down -v` (dentro de `web/`)
-
-## Rodar sem Docker
-```
-cd web/backend
-pip install -r requirements.txt
-playwright install chromium
-uvicorn app.main:app --port 8000
-
-cd web/frontend
-npm install
-npm run dev
-```
-
-## App mobile (React Native / Expo)
-App **independente**: nao usa a API nem o `web/`. Tudo roda no proprio celular.
+## Rodar em desenvolvimento
 ```
 cd mobile
 npm install
 npx expo start      # escaneie o QR code com o app Expo Go
 ```
-Como cada parte do backend foi reescrita no app (mesmas camadas):
+Celular e computador precisam estar na mesma rede Wi-Fi.
 
-| Backend (Python) | App (`mobile/src/`) |
-|---|---|
-| SQLite + SQLAlchemy | `database/` (expo-sqlite) |
-| `repositories/` | `repositories/buscaRepo.js`, `empresaRepo.js` |
-| `services/busca_service.py` | `services/buscaService.js` |
-| `services/coleta_service.py` | `services/coletaService.js` |
-| Playwright (`maps_service.py`) | `services/mapsService.js` + WebView (`components/Navegador.js`) |
-| `site_service.py` (requests + BeautifulSoup) | `services/siteService.js` (fetch + regex) |
-| `validacao.py` | `services/validacao.js` |
-| reportlab (`pdf_service.py`) | `services/pdfService.js` (expo-print) |
-| routers (HTTP) | `pages/Home.js` chama os services direto |
-
-Limites: a coleta so anda com o app aberto (a tela fica ligada durante a busca).
-Se o Google pedir CAPTCHA, ligue "Ver navegador interno" para resolver.
-
-### Gerar o APK (Android)
+## Gerar o APK (Android)
 Na pasta `mobile/`, com uma conta gratuita no [Expo](https://expo.dev):
 ```
 npm install -g eas-cli
 eas login
-EAS_NO_VCS=1 eas build -p android --profile preview
+eas build -p android --profile preview
 ```
 Ao terminar, o EAS mostra um link e um QR code para baixar e instalar o APK.
-(`EAS_NO_VCS=1` so e necessario se a pasta nao for um repositorio git.)
+Se a pasta não for um repositório git, rode com `EAS_NO_VCS=1` na frente do comando.
 Para a Play Store, use `--profile production` (gera `.aab`).
 
-## Aviso
-A coleta le paginas publicas do Google Maps e dos sites das empresas. Isso pode ir contra os
-termos de uso do Google e o Google pode bloquear (CAPTCHA). Os dados de contato coletados sao
-dados pessoais/comerciais: use conforme a LGPD e so para fins legitimos.
+## Como o código está organizado
+Camadas em `mobile/src/`, cada uma só conversa com a de baixo:
 
+| Camada | Pasta | O que faz |
+|---|---|---|
+| Telas | `pages/` | Fluxo: nova busca (3 passos), andamento, resultados |
+| Componentes | `components/` | Botão, campos, chips, seletor de estado, WebView |
+| Serviços | `services/` | Regras: busca, coleta, Google Maps, sites, validação, PDF, contatos |
+| Repositórios | `repositories/` | Acesso ao banco, sem regra de negócio |
+| Banco | `database/` | SQLite local (`expo-sqlite`) |
+| Dados | `data/` | Estados, municípios (IBGE) e áreas sugeridas |
+
+A leitura do Google Maps é feita por um `WebView` controlado por código (`services/mapsService.js`
+e `components/Navegador.js`). Se o Google pedir CAPTCHA, o botão "Ver o navegador" mostra a página
+para resolver.
+
+Limites: a coleta só avança com o app aberto (a tela fica ligada durante a busca). Se o Google
+mudar a página do Maps, os seletores em `mapsService.js` precisam ser ajustados.
+
+## Aviso
+A coleta lê páginas públicas do Google Maps e dos sites das empresas. Isso pode ir contra os
+termos de uso do Google, e o Google pode bloquear o acesso (CAPTCHA). Os contatos coletados são
+dados pessoais/comerciais: use conforme a LGPD e só para fins legítimos.

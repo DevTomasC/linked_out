@@ -1,5 +1,5 @@
 // Abre o site da empresa e procura e-mail, links de whatsapp e pagina de carreiras.
-// O fetch do celular nao tem CORS, entao le o HTML direto (como o requests do backend).
+// O fetch do celular nao tem CORS, entao le o HTML direto, sem servidor no meio.
 
 const PALAVRAS = ["trabalhe conosco", "trabalhe-conosco", "carreira", "vaga"];
 

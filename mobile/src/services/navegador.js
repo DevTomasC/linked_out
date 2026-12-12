@@ -1,4 +1,4 @@
-// Ponte entre os servicos e o WebView (que faz o papel do Playwright).
+// Ponte entre os servicos e o WebView (o "navegador" que o app controla por codigo).
 // O componente <Navegador /> registra aqui o "driver"; os servicos so usam esta API.
 // A WebView so existe durante a coleta (economiza memoria e bateria), entao as chamadas
 // esperam o driver ficar pronto em vez de falhar.

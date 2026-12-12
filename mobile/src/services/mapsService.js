@@ -1,4 +1,4 @@
-// Le o Google Maps pelo WebView. Mesmos passos do maps_service.py (Playwright).
+// Le o Google Maps pelo WebView: abre a busca, rola a lista e le cada empresa.
 import { navegador } from "./navegador";
 
 const MAX_ROLAGENS = 40; // trava de seguranca para o modo "sem limite"
